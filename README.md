@@ -238,15 +238,16 @@ Stelleninfos sind dieselben, Design und Farben sind die von Fachkräfte Kompass.
 Alles liegt in `creatives/fachkraeftekompass/`:
 
 ```bash
-node creatives/fachkraeftekompass/build.mjs           # alle 6 Creatives
+node creatives/fachkraeftekompass/build.mjs           # alle 9 Creatives
 node creatives/fachkraeftekompass/build.mjs --check   # + Safe-Zone-Vorschau (.check/, nicht im Repo)
 ```
 
 | Datei | Fläche | Motiv |
 |-------|--------|-------|
-| `fachkraeftekompass-werkstattleiter-stelle-4x5.png` / `-9x16.png` | Nachtblau | Team-Foto · „Werkstattleiter (m/w/d) mit eigenem Team." · Karte Weihnachts- & Urlaubsgeld |
-| `fachkraeftekompass-werkstattleiter-check-4x5.png` / `-9x16.png` | Blau | Kran-Foto · „Du kannst mehr. Zeig es als Werkstattleiter." · 3 Pflichtkriterien |
-| `fachkraeftekompass-werkstattleiter-werkstatt-4x5.png` / `-9x16.png` | Nachtblau | Servicewagen · „Kein Weiterkommen? Hier führst du die Werkstatt." · Karte Zertifizierte Schulungen |
+| `fachkraeftekompass-werkstattleiter-stelle-4x5.png` / `-9x16.png` / `-quer.png` | Nachtblau | Team-Foto · „Werkstattleiter (m/w/d) mit eigenem Team." · Karte Weihnachts- & Urlaubsgeld |
+| `fachkraeftekompass-werkstattleiter-check-4x5.png` / `-9x16.png` / `-quer.png` | Blau | Kran-Foto · „Du kannst mehr. Zeig es als Werkstattleiter." · 3 Pflichtkriterien |
+| `fachkraeftekompass-werkstattleiter-werkstatt-4x5.png` / `-9x16.png` / `-quer.png` | Nachtblau | Servicewagen · „Kein Weiterkommen? Hier führst du die Werkstatt." · Karte Zertifizierte Schulungen |
+| Formate | – | 4:5 = 1080 × 1350 · 9:16 = 1080 × 1920 · quer 1,91 : 1 = 1920 × 1005 (Text links, Foto rechts) |
 | `logo-fachkraefte-kompass.svg` | – | Original-Logo der Website (Symbol `#marken-logo`), einfarbig |
 | `werbetexte.md` | – | 3 Textvarianten aus Sicht von Fachkräfte Kompass |
 

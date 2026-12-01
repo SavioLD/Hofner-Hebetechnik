@@ -67,7 +67,7 @@ const HAKEN_KREIS = `<svg class="hk" viewBox="0 0 24 24" fill="none" stroke="cur
 const MOTIVE = [
   {
     key: 'stelle', theme: 'nacht',
-    foto: 'bilder/team-palfinger-clark.jpg', pos: '50% 50%',
+    foto: 'bilder/team-palfinger-clark.jpg', pos: '50% 50%', posQuer: '55% 50%',
     match: ['Neuer Treffer', 'Werkstattleiter · Friedberg-Derching'],
     karte: { icon: 'geschenk', titel: 'Weihnachts- &amp; Urlaubsgeld', text: 'plus flexible Urlaubsregelung' },
     eyebrow: 'Familienbetrieb · Krane &amp; Stapler',
@@ -78,7 +78,7 @@ const MOTIVE = [
   },
   {
     key: 'check', theme: 'blau',
-    foto: 'bilder/kran-fernbedienung-team.jpg', pos: '50% 22%',
+    foto: 'bilder/kran-fernbedienung-team.jpg', pos: '50% 22%', posQuer: '30% 30%', matchUntenQuer: true,
     match: ['Neuer Treffer', 'Werkstattleiter (m/w/d)'],
     eyebrow: 'Friedberg-Derching · Führungsposition',
     head: 'Du kannst mehr.<br><span class="hl">Zeig es als Werkstattleiter.</span>',
@@ -91,7 +91,7 @@ const MOTIVE = [
   },
   {
     key: 'werkstatt', theme: 'nacht',
-    foto: 'bilder/servicewagen-werkstatt.jpg', pos: '50% 50%',
+    foto: 'bilder/servicewagen-werkstatt.jpg', pos: '50% 50%', posQuer: '66% 50%',
     match: ['Neuer Treffer', 'Werkstattleiter · Friedberg-Derching'],
     karte: { icon: 'zertifikat', titel: 'Zertifizierte Schulungen', text: 'direkt bei den Lieferanten' },
     eyebrow: 'Werkstattleiter (m/w/d) gesucht',
@@ -107,7 +107,9 @@ const MOTIVE = [
    Fläche und Bahn-Kreise, kein Text. */
 const FORMATE = {
   '4x5':  { w:1080, h:1350, padTop:58,  padBottom:62,  padX:64, logoH:40, headPx:74, subPx:29, faktPx:25, ctaPx:30, listePx:28, gap:30, karteTitel:24 },
-  '9x16': { w:1080, h:1920, padTop:250, padBottom:330, padX:64, logoH:42, headPx:74, subPx:31, faktPx:26, ctaPx:32, listePx:30, gap:36, karteTitel:25 }
+  '9x16': { w:1080, h:1920, padTop:250, padBottom:330, padX:64, logoH:42, headPx:74, subPx:31, faktPx:26, ctaPx:32, listePx:30, gap:36, karteTitel:25 },
+  /* Querformat 1,91 : 1 (Meta-Feed/Link-Anzeigen): Text links, Foto rechts */
+  'quer': { w:1920, h:1005, quer:true, textBreite:800, padTop:64, padBottom:64, padX:72, logoH:40, headPx:68, subPx:29, faktPx:25, ctaPx:30, listePx:28, gap:30, karteTitel:24 }
 };
 
 /* ---------- Template ---------- */
@@ -123,6 +125,9 @@ function creativeHtml(m, fk, f){
   const fakten = m.fakten ? `<div class="fakten">${m.fakten.map(x => `<span>${HAKEN_KREIS}${x}</span>`).join('')}</div>` : '';
   const liste  = m.liste ? `<ol class="liste">${m.liste.map((x, i) => `<li><span class="nr">${svg('haken')}</span><span>${x}</span></li>`).join('')}</ol>` : '';
   const sub    = m.sub ? `<p class="sub">${m.sub}</p>` : '';
+  const FOTO = `<div class="foto-wrap"><div class="foto"></div><div class="match${f.quer && m.matchUntenQuer ? ' unten' : ''}"><span class="punkt"></span><span><small>${m.match[0]}</small>${m.match[1]}</span></div>${karte}</div>`;
+  const TEXT = `<div class="text"><div class="eyebrow">${m.eyebrow}</div><h1>${m.head}</h1>${sub}${liste}${fakten}</div>`;
+  const FUSS = `<div class="fuss"><div class="cta">${m.cta}${svg('pfeil')}</div><div class="notiz">${HAKEN_KREIS}${m.notiz}</div></div>`;
 
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
 ${FONT}
@@ -132,6 +137,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:${FK.weiss};background:${T
 /* Bahn-Kreise wie im Hero der Website */
 /* Mittelpunkt der Bahnen liegt rechts oben hinter dem Foto – die Ringe laufen nicht durch die Headline */
 .bahnen{position:absolute;width:${Math.round(f.w*1.3)}px;height:${Math.round(f.w*1.3)}px;right:-${Math.round(f.w*.55)}px;top:${f.padTop - Math.round(f.w*.38)}px;color:${T.bahnen};opacity:.7;z-index:0}
+${f.quer ? `.bahnen{width:${Math.round(f.h*1.9)}px;height:${Math.round(f.h*1.9)}px;right:-${Math.round(f.h*.75)}px;top:-${Math.round(f.h*.62)}px}
+.bahnen2{width:${Math.round(f.h*1.2)}px;height:${Math.round(f.h*1.2)}px;left:-${Math.round(f.h*.7)}px;bottom:-${Math.round(f.h*.8)}px}` : ''}
 .bahnen .p{fill:${T.bahnPunkt}}
 .bahnen2{position:absolute;width:${Math.round(f.w*1.1)}px;height:${Math.round(f.w*1.1)}px;left:-${Math.round(f.w*.72)}px;bottom:-${Math.round(f.w*.62)}px;color:${T.bahnen};z-index:0;opacity:.5}
 .frame{position:absolute;inset:${f.padTop}px ${f.padX}px ${f.padBottom}px;display:flex;flex-direction:column;z-index:2}
@@ -141,7 +148,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:${FK.weiss};background:${T
 .foto-wrap{position:relative;margin-top:${f.gap}px;margin-right:22px;height:420px;flex:0 0 auto}
 .foto-wrap::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:28px;border:3px solid ${T.kontur};opacity:.5}
 .foto{position:absolute;inset:0;border-radius:28px;border:1px solid rgba(127,162,240,.35);overflow:hidden;
-  background:url('${bild(m.foto)}') ${m.pos}/cover no-repeat;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+  background:url('${bild(m.foto)}') ${f.quer && m.posQuer ? m.posQuer : m.pos}/cover no-repeat;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.match.unten{top:auto;bottom:34px}
 .match{position:absolute;z-index:3;right:-34px;top:28px;display:flex;gap:14px;align-items:center;background:${FK.nacht};color:${FK.weiss};
   border:1.5px solid rgba(127,162,240,.5);padding:15px 22px 15px 18px;border-radius:18px;font-weight:700;font-size:${Math.round(f.karteTitel*.92)}px;
   box-shadow:0 24px 50px -20px rgba(0,0,0,.7);line-height:1.25}
@@ -179,16 +187,19 @@ h1 .mwd{font-size:.52em;letter-spacing:-.01em;font-weight:700;vertical-align:.3e
   padding:26px 38px;border-radius:18px;box-shadow:0 18px 40px -16px ${blau ? 'rgba(0,0,0,.45)' : 'rgba(127,162,240,.55)'}}
 .cta svg{width:${f.ctaPx+2}px;height:${f.ctaPx+2}px;stroke-width:2.6}
 .notiz{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:${f.faktPx}px;color:${blau ? FK.weiss : '#C9D3E3'}}
+/* Querformat */
+.frame.quer{flex-direction:row;gap:64px;align-items:stretch}
+.spalte{flex:0 0 ${f.textBreite || 0}px;display:flex;flex-direction:column;min-width:0}
+.gruppe{margin:auto 0;display:flex;flex-direction:column}
+.quer .text{margin-top:0}
+.quer .fuss{margin-top:${f.gap + 18}px}
+.quer .foto-wrap{flex:1 1 auto;height:auto;margin:0 22px 22px 0}
 </style></head><body>
 <svg class="bahnen" viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="400" cy="400" r="170"/><circle cx="400" cy="400" r="270"/><circle cx="400" cy="400" r="375"/></g><circle class="p" cx="591" cy="209" r="10"/><circle cx="139" cy="470" r="6" fill="currentColor"/></svg>
 <svg class="bahnen2" viewBox="0 0 800 800" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="400" cy="400" r="270"/><circle cx="400" cy="400" r="375"/></g></svg>
-<div class="frame">
-  ${LOGO_SVG}
-  <div class="foto-wrap"><div class="foto"></div>
-    <div class="match"><span class="punkt"></span><span><small>${m.match[0]}</small>${m.match[1]}</span></div>${karte}</div>
-  <div class="text"><div class="eyebrow">${m.eyebrow}</div><h1>${m.head}</h1>${sub}${liste}${fakten}</div>
-  <div class="fuss"><div class="cta">${m.cta}${svg('pfeil')}</div><div class="notiz">${HAKEN_KREIS}${m.notiz}</div></div>
-</div>
+${f.quer
+  ? `<div class="frame quer"><div class="spalte">${LOGO_SVG}<div class="gruppe">${TEXT}${FUSS}</div></div>${FOTO}</div>`
+  : `<div class="frame">${LOGO_SVG}${FOTO}${TEXT}${FUSS}</div>`}
 </body></html>`;
 }
 
@@ -210,8 +221,8 @@ for (const j of JOBS) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(150);
 
-  /* Foto füllt den freien Platz: wenig Text = großes Foto. */
-  await page.evaluate(({ ziel, min, max }) => {
+  /* Foto füllt den freien Platz: wenig Text = großes Foto (nur Hochformate). */
+  if (!FORMATE[j.fk].quer) await page.evaluate(({ ziel, min, max }) => {
     const wrap = document.querySelector('.foto-wrap'), fb = document.querySelector('.frame').getBoundingClientRect();
     const t = document.querySelector('.text').getBoundingClientRect(), fu = document.querySelector('.fuss').getBoundingClientRect();
     const frei = (fu.top - t.bottom) + Math.min(0, fb.bottom - fu.bottom);
@@ -219,9 +230,14 @@ for (const j of JOBS) {
   }, j.fk === '9x16' ? { ziel: 56, min: 380, max: 780 } : { ziel: 48, min: 300, max: 620 });
 
   const r = await page.evaluate(() => {
-    const fb = document.querySelector('.frame').getBoundingClientRect();
+    const quer = !!document.querySelector('.frame.quer');
+    const fb = document.querySelector(quer ? '.spalte' : '.frame').getBoundingClientRect();
     const t = document.querySelector('.text').getBoundingClientRect(), fu = document.querySelector('.fuss').getBoundingClientRect();
     const breit = [...document.querySelectorAll('.text *, .fuss *')].filter(e => !e.closest('svg')).some(e => e.getBoundingClientRect().right > fb.right + 1);
+    if (quer) { const logo = document.querySelector('.logo').getBoundingClientRect();
+      return { ueberlauf: Math.round(fu.bottom - fb.bottom), luecke: Math.round(t.top - logo.bottom), breit,
+               karten: [...document.querySelectorAll('.match, .karte')].some(e => { const b = e.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth || b.bottom > innerHeight; }),
+               font: document.fonts.check('800 20px "Plus Jakarta Sans"'), foto: Math.round(document.querySelector('.foto-wrap').getBoundingClientRect().width) + '×' + Math.round(document.querySelector('.foto-wrap').getBoundingClientRect().height) }; }
     const karten = [...document.querySelectorAll('.match, .karte')].some(e => { const b = e.getBoundingClientRect(); return b.left < 0 || b.right > innerWidth; });
     return { ueberlauf: Math.round(fu.bottom - fb.bottom), luecke: Math.round(fu.top - t.bottom), breit, karten,
              font: document.fonts.check('800 20px "Plus Jakarta Sans"'), foto: Math.round(document.querySelector('.foto-wrap').getBoundingClientRect().height) };
