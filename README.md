@@ -229,3 +229,49 @@ Formate: 4:5 = 1080 × 1350, 9:16 = 1080 × 1920.
 
 **Werbetexte:** `creatives/werbetexte.md` – drei Varianten (Benefit voran · Berufsbild ·
 Problem → Lösung), jede mit jedem Creative kombinierbar.
+
+## Creatives mit Absender Fachkräftekompass
+
+Die Anzeigen laufen **nicht im Namen von Hofner**, sondern als **Fachkräftekompass**.
+Fotos und Stelleninfos sind dieselben, Design und Farben sind die von Fachkräftekompass.
+Alles liegt in `creatives/fachkraeftekompass/`:
+
+```bash
+node creatives/fachkraeftekompass/build.mjs           # alle Dateien
+node creatives/fachkraeftekompass/build.mjs --check   # + Safe-Zone-Vorschau (.check/, nicht im Repo)
+```
+
+| Datei | Hintergrund | Motiv |
+|-------|-------------|-------|
+| `fachkraeftekompass-werkstattleiter-stelle-4x5.png` / `-9x16.png` | Gelb | Team-Foto · „Werkstattleiter (m/w/d) gesucht" · Sticker Weihnachts- & Urlaubsgeld |
+| `fachkraeftekompass-werkstattleiter-check-4x5.png` / `-9x16.png` | Schwarz | Kran-Foto · „Du kannst mehr als schrauben?" · 3 Pflichtkriterien · Sticker Führungsposition |
+| `fachkraeftekompass-werkstattleiter-werkstatt-4x5.png` / `-9x16.png` | Gelb | Servicewagen · „Immer nur ausführen statt entscheiden?" → „Werde Werkstattleiter" · Sticker Familienbetrieb |
+| `fachkraeftekompass-wortmarke-hell.png` / `-dunkel.png` | transparent | Wortmarke als Datei (Platzhalter, s. u.) |
+| `werbetexte.md` | – | 3 Textvarianten aus Sicht von Fachkräftekompass |
+
+**Design.** Farbwelt von Ländle Digital / Ländle Kompass:
+- Farben: Signalgelb `#FFC91F`, Tiefschwarz `#111111`.
+- Schriften: Archivo Black (Headlines), DM Sans (Text), Caveat (handschriftliche
+  Notiz am CTA). Alle Schriften liegen in `creatives/fonts/`, alle unter der SIL Open
+  Font License.
+- Stilmittel, damit die Anzeige im Feed heraussticht:
+  - harte Pop-Schatten
+  - schräg gestellte Fotokarte
+  - runde Sticker
+  - Markerbalken in der Headline
+  - Kompass-Wasserzeichen
+  - gelb-schwarze Warnstreifen wie an Kranen
+- Gelb und Schwarz wechseln sich ab, damit sich die Motive im Feed unterscheiden und sich
+  gegeneinander testen lassen.
+
+**Kein Hofner-Logo, kein Firmenname** auf den Creatives. Die Fotos bleiben unverändert.
+Ort und Stelleninfos stehen drauf.
+
+**Logo-Platzhalter.** Ein offizielles Fachkräftekompass-Logo lag nicht vor. Gesetzt ist eine
+Wortmarke (Kompass-Symbol + FACHKRÄFTE + KOMPASS im Balken). Liegt ein Logo vor, in
+`build.mjs` unter `LOGO_DATEI` eintragen und neu rendern.
+
+**Layout-Automatik.** Das Foto passt seine Höhe an den Text an (wenig Text = großes Foto),
+sodass jede Variante bis unten gefüllt ist. Der Build bricht ab, wenn Text überläuft, zu
+breit ist oder eine Schrift nicht lädt. 9:16: Text und Logo liegen zwischen 250 px oben und
+330 px unten. In diesen Zonen liegt nur Deko.

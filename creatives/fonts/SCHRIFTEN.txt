@@ -1,0 +1,6 @@
+Alle Schriften in diesem Ordner stehen unter der SIL Open Font License 1.1:
+- Roboto (The Roboto Project Authors)
+- Archivo Black (Omnibus-Type)
+- DM Sans (The DM Sans Project Authors)
+- Caveat (The Caveat Project Authors)
+Lizenztext: LICENSE-OFL.txt
