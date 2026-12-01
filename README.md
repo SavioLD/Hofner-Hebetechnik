@@ -10,9 +10,9 @@ Ablauf · Mid-CTA · Bewerbung (Vorfilterung) · FAQ · Footer.
 ## Inhalt
 
 - `index.html` – die komplette Seite (self-contained, kein Build-Schritt)
-- `bilder/hofner-logo.png` – Original-Logo, unverändert von der Website übernommen
-  (`hofner-hebetechnik.de/assets/hofner_large.png`, 370 × 100, byte-identisch)
-- `bilder/HIER-BILDER-ABLEGEN.txt` – wohin das Bildmaterial gehört
+- `bilder/` – Logo und Fotos (siehe „Bildmaterial")
+- `creatives/` – Meta-Ads-Creatives, Facebook-Profil- und Titelbild, Werbetexte,
+  Generator `build.mjs` (siehe „Creatives")
 - `.nojekyll` – GitHub Pages liefert die Dateien 1:1 aus
 
 ## Live schalten (GitHub Pages)
@@ -38,6 +38,10 @@ Hero und Mid-CTA nehmen die Kursive des Logos auf.
 Das Logo hat graue Buchstaben und ist auf Anthrazit nicht lesbar. In Hero und Footer
 steht es deshalb auf einer **weißen Plakette** – das Logo selbst bleibt unverändert
 (nicht eingefärbt, nicht nachgebaut, Seitenverhältnis erhalten).
+
+Im Hero liegt das Team-Foto (`bilder/hero.jpg`). Der Text steht auf einer dunklen
+Fläche mit schräger Kante und blauem Streifen – dasselbe Motiv wie bei den Creatives.
+Mobil ist das Foto vollflächig abgedunkelt.
 
 ## Stelle und Benefits
 
@@ -155,9 +159,24 @@ Sind alle Kriterien erfüllt, steht in `nicht_erfuellt` ein `–`.
 
 ## Bildmaterial
 
-Siehe `bilder/HIER-BILDER-ABLEGEN.txt`. Liegt `bilder/hero.jpg` im Repo, setzt die Seite
-es automatisch als Hero-Hintergrund. Bis dahin steht der CI-Farbverlauf (blau-grau mit
-schrägen Streifen) – nie ein kaputtes Bild.
+| Datei | Herkunft | verwendet für |
+|-------|----------|---------------|
+| `Hofner_Logo.pdf` | Logo-PDF des Kunden | Quelle |
+| `hofner-logo-original.png` | aus dem PDF extrahiert, pixelgleich (1874 × 489) | Creatives, Facebook |
+| `hofner-logo-600.png` | proportional verkleinert aus dem Original | Website (Topbar, Hero, Footer) |
+| `hofner-logo.png` | Logo von hofner-hebetechnik.de (370 × 100) | Reserve |
+| `team-palfinger-clark.jpg` | Kunde | Creative „stelle", Facebook-Titelbild |
+| `hero.jpg` | = Team-Foto, web-optimiert | Hero der Website |
+| `kran-fernbedienung-team.jpg` | Kunde | Creative „check" |
+| `servicewagen-werkstatt.jpg` | Kunde | Creative „werkstatt" |
+
+Das Logo-PDF ist ein „Drucken als PDF" mit eingebettetem Rasterbild (kein Vektor).
+`hofner-logo-original.png` ist genau dieses Bild – ohne Neuzeichnen, ohne Farbänderung,
+mit weißem Hintergrund. Es steht deshalb überall auf Weiß.
+
+Die Fotos kamen über den Chat und sind 2000 × 1125 px groß. Für die Layouts reicht das,
+weil die Fotos in den Creatives nie stärker als 1:1 vergrößert werden. Mit Originalen in
+voller Auflösung ließen sich weitere Formate (z. B. Vollbild-Hochformat) bauen.
 
 ## Noch zu prüfen
 
@@ -171,3 +190,42 @@ schrägen Streifen) – nie ein kaputtes Bild.
   muss dort angelegt sein, sonst bitte anpassen oder entfernen.
 - **Canonical/OG-URL** zeigt auf `https://saviold.github.io/Hofner-Hebetechnik/`. Läuft
   die Seite später unter einer eigenen Domain, dort anpassen.
+
+## Creatives (Meta Ads) + Facebook-Seite
+
+Alles in `creatives/`, gerendert mit **einem** Befehl:
+
+```bash
+node creatives/build.mjs           # alle Dateien
+node creatives/build.mjs --check   # zusätzlich Vorschauen mit Safe-Zones in creatives/.check/
+```
+
+Gleiche Farben, gleiche Schrift (Roboto liegt in `creatives/fonts/`, OFL-Lizenz), gleiches
+Schrägstreifen-Motiv wie die Website – Creatives, Profil- und Titelbild wirken als ein
+Auftritt. Verwendet wird ausschließlich Material aus `bilder/`.
+
+**3 Motive × 2 Formate = 6 Creatives**, alle auf Qualität statt Masse ausgelegt:
+
+| Datei | Ansatz | Foto | CTA |
+|-------|--------|------|-----|
+| `werkstattleiter-stelle-4x5.png` / `-9x16.png` | Stelle direkt + Zielgruppe benannt | Team vor Palfinger/Clark | In 60 Sekunden bewerben |
+| `werkstattleiter-check-4x5.png` / `-9x16.png` | Qualifizierer: „Du kannst mehr als schrauben?" + 3 K.-o.-Kriterien | Kran-Fernbedienung, Team | Dann sollten wir reden |
+| `werkstattleiter-werkstatt-4x5.png` / `-9x16.png` | Problem → Lösung: „Führe unsere Werkstatt." | Servicewagen vor der Werkstatt | Jetzt bewerben |
+
+Formate: 4:5 = 1080 × 1350, 9:16 = 1080 × 1920.
+
+- Das Logo steht unten rechts neben dem CTA, nicht auf dem Foto – so verdeckt es nie ein
+  Gesicht.
+- 9:16: Das Foto beginnt erst bei 170 px, Text und Logo enden 330 px über der Unterkante.
+  Profilzeile und CTA-Leiste von Stories/Reels überdecken also nur Deko.
+- Der Build bricht ab, wenn ein Text zu lang ist (Überlauf, CTA zu nah) oder ein Bild fehlt.
+
+**Facebook**
+
+| Datei | Format | Aufbau |
+|-------|--------|--------|
+| `facebook-profilbild.png` | 1080 × 1080 | Original-Logo mittig auf Weiß, rund um den Kreis viel Rand |
+| `facebook-titelbild.png` | 1640 × 856 | Team-Foto, Logo + Claim „Wir halten Krane und Stapler am Laufen." in der Sicherheitszone 1092 × 616, unten rechts frei |
+
+**Werbetexte:** `creatives/werbetexte.md` – drei Varianten (Benefit voran · Berufsbild ·
+Problem → Lösung), jede mit jedem Creative kombinierbar.
