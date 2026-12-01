@@ -1,0 +1,24 @@
+BILDMATERIAL FÜR DIE KARRIERESEITE + CREATIVES
+=============================================
+
+Alle Dateien einfach in diesen Ordner (bilder/) hochladen – Dateinamen
+sind egal, die Zuordnung übernehmen wir danach.
+
+1) LOGO
+   bilder/hofner-logo.png liegt bereits hier (Original von der Website,
+   unverändert). Gibt es eine größere Fassung oder eine SVG/PDF-Version,
+   gerne zusätzlich hochladen – für Creatives und Facebook-Profilbild ist
+   eine hohe Auflösung besser.
+
+2) FOTOS
+   Werkstatt, Team, Ladekrane, Abroll-/Absetzkipper, Fahrzeugannahme …
+   Querformat für den Hero (mind. ~1600 px breit), Hochformat eignet sich
+   gut für Creatives (9:16 / 4:5). Bitte in voller Auflösung, nicht über
+   WhatsApp komprimiert.
+
+   Liegt eine Datei bilder/hero.jpg vor, setzt die Seite sie automatisch
+   als Hero-Hintergrund. Das Motiv sollte rechts liegen – links liegt die
+   Textfläche.
+
+Für die Creatives wird ausschließlich das Material aus diesem Ordner
+verwendet.
