@@ -1,6 +1,6 @@
-# Werbetexte · Werkstattleiter (m/w/d) · Absender Fachkräftekompass
+# Werbetexte · Werkstattleiter (m/w/d) · Absender Fachkräfte Kompass
 
-Gleiche Stelleninfos wie die Hofner-Texte, aber aus Sicht von **Fachkräftekompass**:
+Gleiche Stelleninfos wie die Hofner-Texte, aber aus Sicht von **Fachkräfte Kompass** (der-fachkraefte-kompass.com):
 kein „wir/unsere Werkstatt" des Arbeitgebers, kein Firmenname. Der Arbeitgeber heißt
 „Familienbetrieb für Krane und Stapler in Friedberg-Derching". Jede Variante ist mit
 jedem Creative kombinierbar, ohne Bezug auf Bildinhalte.
@@ -25,7 +25,7 @@ Das bringst du mit:
 
 👉 Bewerbung in unter 60 Sekunden – ohne Anschreiben, ohne Lebenslauf.
 Überschrift: Werkstattleiter mit Urlaubsgeld & mehr
-Beschreibung: Fachkräftekompass · Friedberg-Derching
+Beschreibung: Fachkräfte Kompass · Friedberg-Derching
 
 VARIANTE 2
 Primärtext:
@@ -56,5 +56,5 @@ Was dich erwartet: Weihnachts- und Urlaubsgeld, eine flexible und einfache Urlau
 
 👉 Bewirb dich in unter 60 Sekunden.
 Überschrift: Werde Werkstattleiter in Friedberg
-Beschreibung: Fachkräftekompass · Friedberg-Derching
+Beschreibung: Fachkräfte Kompass · Friedberg-Derching
 ```

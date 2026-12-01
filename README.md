@@ -230,48 +230,50 @@ Formate: 4:5 = 1080 × 1350, 9:16 = 1080 × 1920.
 **Werbetexte:** `creatives/werbetexte.md` – drei Varianten (Benefit voran · Berufsbild ·
 Problem → Lösung), jede mit jedem Creative kombinierbar.
 
-## Creatives mit Absender Fachkräftekompass
+## Creatives mit Absender Fachkräfte Kompass
 
-Die Anzeigen laufen **nicht im Namen von Hofner**, sondern als **Fachkräftekompass**.
-Fotos und Stelleninfos sind dieselben, Design und Farben sind die von Fachkräftekompass.
+Die Anzeigen laufen **nicht im Namen von Hofner**, sondern als **Fachkräfte Kompass**
+([der-fachkraefte-kompass.com](https://www.der-fachkraefte-kompass.com/)). Fotos und
+Stelleninfos sind dieselben, Design und Farben sind die von Fachkräfte Kompass.
 Alles liegt in `creatives/fachkraeftekompass/`:
 
 ```bash
-node creatives/fachkraeftekompass/build.mjs           # alle Dateien
+node creatives/fachkraeftekompass/build.mjs           # alle 6 Creatives
 node creatives/fachkraeftekompass/build.mjs --check   # + Safe-Zone-Vorschau (.check/, nicht im Repo)
 ```
 
-| Datei | Hintergrund | Motiv |
-|-------|-------------|-------|
-| `fachkraeftekompass-werkstattleiter-stelle-4x5.png` / `-9x16.png` | Gelb | Team-Foto · „Werkstattleiter (m/w/d) gesucht" · Sticker Weihnachts- & Urlaubsgeld |
-| `fachkraeftekompass-werkstattleiter-check-4x5.png` / `-9x16.png` | Schwarz | Kran-Foto · „Du kannst mehr als schrauben?" · 3 Pflichtkriterien · Sticker Führungsposition |
-| `fachkraeftekompass-werkstattleiter-werkstatt-4x5.png` / `-9x16.png` | Gelb | Servicewagen · „Immer nur ausführen statt entscheiden?" → „Werde Werkstattleiter" · Sticker Familienbetrieb |
-| `fachkraeftekompass-wortmarke-hell.png` / `-dunkel.png` | transparent | Wortmarke als Datei (Platzhalter, s. u.) |
-| `werbetexte.md` | – | 3 Textvarianten aus Sicht von Fachkräftekompass |
+| Datei | Fläche | Motiv |
+|-------|--------|-------|
+| `fachkraeftekompass-werkstattleiter-stelle-4x5.png` / `-9x16.png` | Nachtblau | Team-Foto · „Werkstattleiter (m/w/d) mit eigenem Team." · Karte Weihnachts- & Urlaubsgeld |
+| `fachkraeftekompass-werkstattleiter-check-4x5.png` / `-9x16.png` | Blau | Kran-Foto · „Du kannst mehr. Zeig es als Werkstattleiter." · 3 Pflichtkriterien |
+| `fachkraeftekompass-werkstattleiter-werkstatt-4x5.png` / `-9x16.png` | Nachtblau | Servicewagen · „Kein Weiterkommen? Hier führst du die Werkstatt." · Karte Zertifizierte Schulungen |
+| `logo-fachkraefte-kompass.svg` | – | Original-Logo der Website (Symbol `#marken-logo`), einfarbig |
+| `werbetexte.md` | – | 3 Textvarianten aus Sicht von Fachkräfte Kompass |
 
-**Design.** Farbwelt von Ländle Digital / Ländle Kompass:
-- Farben: Signalgelb `#FFC91F`, Tiefschwarz `#111111`.
-- Schriften: Archivo Black (Headlines), DM Sans (Text), Caveat (handschriftliche
-  Notiz am CTA). Alle Schriften liegen in `creatives/fonts/`, alle unter der SIL Open
-  Font License.
-- Stilmittel, damit die Anzeige im Feed heraussticht:
-  - harte Pop-Schatten
-  - schräg gestellte Fotokarte
-  - runde Sticker
-  - Markerbalken in der Headline
-  - Kompass-Wasserzeichen
-  - gelb-schwarze Warnstreifen wie an Kranen
-- Gelb und Schwarz wechseln sich ab, damit sich die Motive im Feed unterscheiden und sich
-  gegeneinander testen lassen.
+**Design – alles von der Website übernommen** (`assets/marke.css`, `assets/style.css`):
+- Farben: Nachtblau `#0F1B2D`, Blau `#2B59C3`, Hellblau `#7FA2F0` / `#A9C0F6`, Grün `#5BD69A`
+  (Punkt der Treffer-Karte)
+- Schrift: Plus Jakarta Sans, Headline 800 mit enger Laufweite; zweite Headline-Zeile in
+  Hellblau wie im Hero der Website
+- Elemente wie auf der Website:
+  - Bahn-Kreise mit Punkt
+  - Foto mit versetzter Hellblau-Kontur
+  - Karte „Neuer Treffer" mit grünem Punkt
+  - weiße Info-Karte mit blauem Icon
+  - Eyebrow-Pill
+  - Haken-Fakten
+  - hellblauer bzw. weißer CTA-Button
+- Tonalität der Website aufgegriffen: „Du kannst mehr." und „Kein Weiterkommen?" stehen dort
+  als Schmerzpunkte bzw. Hero-Varianten.
+- Zwei Motive auf Nachtblau, eins auf kräftigem Blau – so unterscheiden sie sich im Feed
+  und lassen sich gegeneinander testen.
 
 **Kein Hofner-Logo, kein Firmenname** auf den Creatives. Die Fotos bleiben unverändert.
-Ort und Stelleninfos stehen drauf.
 
-**Logo-Platzhalter.** Ein offizielles Fachkräftekompass-Logo lag nicht vor. Gesetzt ist eine
-Wortmarke (Kompass-Symbol + FACHKRÄFTE + KOMPASS im Balken). Liegt ein Logo vor, in
-`build.mjs` unter `LOGO_DATEI` eintragen und neu rendern.
+**Bewusst nicht übernommen:** Versprechen der Website wie „Dein Chef erfährt nichts" oder
+„Wir rufen dich an". Die Anzeige führt auf das Bewerbungsformular der Hofner-Karriereseite,
+für das diese Zusagen nicht geprüft sind.
 
-**Layout-Automatik.** Das Foto passt seine Höhe an den Text an (wenig Text = großes Foto),
-sodass jede Variante bis unten gefüllt ist. Der Build bricht ab, wenn Text überläuft, zu
-breit ist oder eine Schrift nicht lädt. 9:16: Text und Logo liegen zwischen 250 px oben und
-330 px unten. In diesen Zonen liegt nur Deko.
+**Layout-Automatik.** Das Foto passt seine Höhe an den Text an (wenig Text = großes Foto).
+Der Build bricht ab, wenn Text überläuft oder zu breit ist, eine Karte aus dem Bild ragt oder
+die Schrift nicht lädt. 9:16: Logo, Text und CTA liegen zwischen 250 px oben und 330 px unten.
